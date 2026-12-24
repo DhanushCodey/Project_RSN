@@ -8,7 +8,7 @@ DECISION
         it possibly allows a path toward the control centre.
 
 REASON
-    -   for security purposes and not a important task to do.
+    -   well a time server opens a path into the control centre.
 
 DOWNSIDE
     - Don't know really but it might be get updated in the future.
