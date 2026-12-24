@@ -1,0 +1,15 @@
+ADR-001 : No external time server
+
+CONTEXT 
+    -   It gives a time (UTC) from the outside of the our local machine.
+
+DECISION
+    -   Well its a simple task but i dont think there is a major use-case because of this 
+        it possibly allows a path toward the control centre.
+
+REASON
+    -   for security purposes and not a important task to do.
+
+DOWNSIDE
+    - Don't know really but it might be get updated in the future.
+     
