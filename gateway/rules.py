@@ -5,7 +5,8 @@ def is_track_free(track_busy: int) -> bool:
         return True
     elif track_busy == 1:
         return False
-     
+    
+    raise ValueError(f"INVALID-ENTRY, need 0 or 1 but got {(track_busy)}")
 
 def signal_color(track_busy: int) -> str:
     try:
