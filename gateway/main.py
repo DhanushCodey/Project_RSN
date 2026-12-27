@@ -9,22 +9,34 @@ last_seen = None
 
 @app.post("/sensor")
 def set_sensor(value: int):
-    global track_busy
+    global track_busy, last_seen
     track_busy = value
 
-    now = datetime.now()
-
-    date_time = now.strftime("%Y-%m-%d %H:%M:%S")
+    date_time = last_seen = datetime.now()
 
     return {"date_and_time": date_time, "track_busy": track_busy}
 
 
 @app.get("/signal")
 def get_signal():
-    color = signal_color(track_busy)
+    color = None
+    now = datetime.now()
+    
+    if last_seen == None:
+        print(f"Last_Seen never reported")
+        color = signal_color(1)
+    elif (now - last_seen).total_seconds() > 5:
+        print(f"Signal arrived very late")
+        color = signal_color(1)
+    else:
+        color = signal_color(track_busy)
+
     return {"track_busy": track_busy, "signal": color}
 
 if __name__ == "__main__":
+    
+    last_seen = datetime.fromisoformat("2026-12-27 11:50:04.562769")
     now = datetime.now()
-    time = datetime.fromisoformat("2026-12-27 11:50:04.562769")
-    print(now - time)
+    gap = (now - last_seen).total_seconds()
+
+    print(gap)
