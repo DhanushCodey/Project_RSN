@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from rules import signal_color
+from gateway.rules import signal_color
 from datetime import datetime
 
 app = FastAPI()
@@ -21,7 +21,7 @@ def set_sensor(value: int):
 def get_signal():
     color = None
     now = datetime.now()
-    
+
     if last_seen == None:
         print(f"Last_Seen never reported")
         color = signal_color(1)
@@ -33,8 +33,9 @@ def get_signal():
 
     return {"track_busy": track_busy, "signal": color}
 
+
 if __name__ == "__main__":
-    
+
     last_seen = datetime.fromisoformat("2026-12-27 11:50:04.562769")
     now = datetime.now()
     gap = (now - last_seen).total_seconds()
