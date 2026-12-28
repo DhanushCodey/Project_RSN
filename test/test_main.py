@@ -7,63 +7,64 @@ client = TestClient(app)
 
 
 def test_correct_sensor_values():
-    set_sensor(0)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "GREEN"
+    request = client.post("/sensor", params={"value": 0})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "GREEN"
 
-    set_sensor(1)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": 1})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
+
+    request = client.post("/sensor", params={"value": "0"})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "GREEN"
+
+    request = client.post("/sensor", params={"value": "1"})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
 
 def test_incorrect_sensor_values():
-    set_sensor("0")
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
 
-    set_sensor("1")
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": "Dhanush"})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor("Dhanush")
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": "bns. lknwlqn. #@@*()"})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor("D. H. A. N. N. UU S. H")
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": 0.99})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor(0.23)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": 1.01})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor(0.99)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": -0.99})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor(1.1)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value":True})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor(True)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": False})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor(False)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value": 99})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
-    set_sensor(99)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
-
-    set_sensor(-99)
-    signal_color = get_signal()
-    assert signal_color.get("signal") == "RED"
+    request = client.post("/sensor", params={"value":-99})
+    response = client.get("/signal")
+    assert response.json()["signal"] == "RED"
 
 
 def test_heartbeat_protocol():
-    request = client.post("/sensor", params={"value":0})
+    request = client.post("/sensor", params={"value": 0})
     assert request.status_code == 200
 
     response = client.get("/signal")
@@ -73,3 +74,8 @@ def test_heartbeat_protocol():
 
     response = client.get("/signal")
     assert response.json()["signal"] == "RED"
+
+
+def test_wrong_params():
+    request = client.post("/sensor", params={"value": "abc"})
+    assert request.status_code == 422
