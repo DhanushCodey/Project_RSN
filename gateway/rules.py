@@ -1,5 +1,5 @@
 def is_track_free(track_busy: int) -> bool:
-    if isinstance(track_busy, bool) or not isinstance(track_busy, int):
+    if isinstance(track_busy, bool) or isinstance(track_busy, str) or not isinstance(track_busy, int):
         raise ValueError(
             f"INVALID-ENTRY, need 0 or 1 but got {type(track_busy).__name__} : {track_busy}")
     elif track_busy == 0:

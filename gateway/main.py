@@ -1,10 +1,14 @@
 from fastapi import FastAPI
 from gateway.rules import signal_color
 from datetime import datetime
+from fastapi.responses import FileResponse
+from pathlib import Path
 
 app = FastAPI()
 track_busy = None
 last_seen = None
+
+INDEX_HTML = Path(__file__).resolve().parent.parent / "web" / "index.html"
 
 
 @app.post("/sensor")
@@ -32,6 +36,11 @@ def get_signal():
         color = signal_color(track_busy)
 
     return {"track_busy": track_busy, "signal": color}
+
+
+@app.get("/")
+def show_page():
+    return FileResponse(INDEX_HTML)
 
 
 if __name__ == "__main__":
