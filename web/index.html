@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Railway Secure Network</title>
+  <style>
+    body {
+      background: #1b1f27;
+      color: white;
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 60px;
+    }
+    #light {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: gray;
+      margin: 40px auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Railway Secure Network</h1>
+  <div id="light"></div>
+  <p id="status">waiting...</p>
+
+  <script>
+    const light = document.getElementById("light");
+    const statusText = document.getElementById("status");
+
+    function show(color, text) {
+      light.style.background = color;
+      statusText.textContent = text;
+    }
+
+    async function updateSignal() {
+      try {
+        const response = await fetch("/signal", { signal: AbortSignal.timeout(2000) });
+        const data = await response.json();
+
+        if (data.signal === "GREEN") {
+          show("limegreen", "GREEN");
+        } else {
+          show("red", "RED");
+        }
+      } catch (error) {
+        show("red", "RED (no answer from gateway)");
+      }
+    }
+
+    updateSignal();
+    setInterval(updateSignal, 1000);
+  </script>
+</body>
+</html>
