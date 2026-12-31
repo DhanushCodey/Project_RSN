@@ -14,6 +14,13 @@ def fake_sensor(value: int):
     except requests.RequestException as e:
         print(f"Could not reach gateway : {e}")
 
-
+def fake_sensor_injection():
+    for i in range(0, 5):
+        fake_sensor(0)
+        sleep(1)
+    for i in range(0, 5):
+        fake_sensor(1)
+        sleep(1)
+        
 if __name__ == "__main__":
     fake_sensor_injection()
