@@ -25,17 +25,19 @@ def set_sensor(value: int):
 def get_signal():
     color = None
     now = datetime.now()
-
+    message = None
     if last_seen == None:
-        print(f"Last_Seen never reported")
+        message = "Last_Seen never reported"
+        print(f"{message}")
         color = signal_color(1)
     elif (now - last_seen).total_seconds() > 5:
-        print(f"Signal arrived very late")
+        message = "Signal arrived very late"
+        print(f"{message}")
         color = signal_color(1)
     else:
         color = signal_color(track_busy)
 
-    return {"track_busy": track_busy, "signal": color}
+    return {"track_busy": track_busy, "signal": color, "message":message}
 
 
 @app.get("/")
