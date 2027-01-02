@@ -9,7 +9,7 @@ def ask_signal():
             URL,
             timeout=2,
         )
-        color = request.json()["signal"]
+        color = response.json()["signal"]
         return color
     except requests.RequestException as e:
         print(f"Warning : {e}")
@@ -19,10 +19,15 @@ def run_train():
     position = 0
 
     while True:
-        print(f"position : {position}")
-        position += 2
-        if position > 100:
-            position = 0
+        color = ask_signal()
+        print(f"position : {position}, color : {color}")
+        
+        if position == 40 and color != "GREEN":
+            print("Train is waiting at signal")
+        else :
+            position += 2
+            if position > 100:
+                position = 0
         sleep(0.5)
 
 if __name__ == "__main__":
